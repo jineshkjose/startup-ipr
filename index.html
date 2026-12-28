@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Entrepreneurship and IPR | J1EST205</title>
+<meta name="description" content="Slides and notes for J1EST205 Engineering Entrepreneurship and IPR, S2 Mechatronics, Jyothi Engineering College.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e2a2b;--deep:#123c3a;--teal:#1f7a6d;--mist:#edf5f2;--line:#c5ddd5;--amber:#f2a31b;--soft:#4d5e62}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--teal)}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.w{max-width:1040px;margin:auto;padding:0 1.25rem}
+header{background:var(--deep);color:#fff;padding:1.25rem 0 4rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.top img{background:#fff;border-radius:8px;padding:6px 10px;height:56px;width:auto;display:block}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:.4rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:800;margin-top:3.5rem;max-width:13ch}
+.lead{color:#cfe6de;font-size:1.2rem;max-width:44ch;margin:1.1rem 0 1.8rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.7rem 1.2rem;border-radius:8px;background:var(--amber);color:var(--deep)}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.08)}
+section{padding:3.5rem 0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;color:var(--deep);margin-bottom:1.5rem}
+ol.mods{list-style:none;margin:0;padding:0}
+.mods>li{display:grid;grid-template-columns:4rem 1fr;gap:1.25rem;position:relative;padding-bottom:2.25rem}
+.mods>li:not(:last-child)::before{content:"";position:absolute;left:calc(2rem - 1.5px);top:4rem;bottom:0;width:3px;background:var(--line)}
+.num{width:4rem;height:4rem;border-radius:50%;display:grid;place-items:center;font:800 1.7rem "Bricolage Grotesque",sans-serif;background:var(--mist);color:var(--soft)}
+.open .num{background:var(--teal);color:#fff}
+.mods h3{font-size:1.35rem;color:var(--deep);padding-top:.45rem}
+.meta{color:var(--soft);margin:.25rem 0 .6rem}
+.open .body{background:var(--mist);border-radius:14px;padding:1rem 1.4rem 1.5rem}
+.body p{margin:.3rem 0 0;max-width:62ch}
+.body ul{padding-left:1.2rem;margin:.4rem 0 1.2rem}
+.open .btn.alt{color:var(--deep)}
+.exam{background:var(--mist)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2.5rem}
+.two h3{font-size:1.2rem;color:var(--teal);margin-bottom:.6rem}
+table{border-collapse:collapse;width:100%}
+td{padding:.55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600;padding-left:1rem}
+.list{padding-left:1.2rem;margin:0}.list li{margin-bottom:.55rem}
+footer{background:var(--deep);color:#cfe6de;padding:2rem 0}
+footer p{margin:.2rem 0}
+@media(max-width:520px){.mods>li{grid-template-columns:2.75rem 1fr;gap:.85rem}.num{width:2.75rem;height:2.75rem;font-size:1.2rem}.mods>li:not(:last-child)::before{left:calc(1.375rem - 1.5px);top:2.75rem}.mods h3{padding-top:.3rem}.open .body{padding:.7rem 1rem 1.2rem}h1{margin-top:2.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="top"><img src="logo.png" alt="Jyothi Engineering College" width="149" height="56">
+  <nav aria-label="Page"><a href="#modules">Modules</a><a href="#exam">Exam</a><a href="#books">Books</a></nav></div>
+  <h1>Engineering Entrepreneurship and IPR</h1>
+  <p class="lead">Slides and notes for J1EST205, S2 Mechatronics. Go from an idea to a business, and learn how to protect it.</p>
+  <div class="btns"><a class="btn" href="files/module1-slides.pdf">Module 1 slides</a><a class="btn alt" href="files/module1-notes.pdf">Module 1 notes</a></div>
+</div></header>
+<main>
+<section id="modules"><div class="w"><h2>Modules</h2>
+<ol class="mods">
+<!-- To open a module: add class="open" to its <li> and copy the "btns" block from Module 1 -->
+<li class="open"><div class="num">1</div><div class="body"><h3>Foundations of Innovation and Entrepreneurship</h3><p class="meta">7 hours</p>
+<ul><li>Introduction to entrepreneurship</li><li>Innovation and creativity</li><li>Design thinking and ideation</li><li>Startup ecosystem in India</li></ul>
+<div class="btns"><a class="btn" href="files/module1-slides.pdf">Open slides (PDF)</a><a class="btn alt" href="files/module1-notes.pdf">Open notes (PDF)</a></div></div></li>
+<li><div class="num">2</div><div class="body"><h3>Opportunity Identification and Business Modelling</h3><p class="meta">7 hours. Files coming soon</p><p>Problem validation, market research, Business Model Canvas, competitor analysis.</p></div></li>
+<li><div class="num">3</div><div class="body"><h3>Business Planning and Prototype Development</h3><p class="meta">8 hours. Files coming soon</p><p>Business plan, minimum viable product, financial planning, risk and pitching.</p></div></li>
+<li><div class="num">4</div><div class="body"><h3>Intellectual Property Rights and Commercialization</h3><p class="meta">8 hours. Files coming soon</p><p>Types of IPR, patent filing, technology transfer, case studies and new trends.</p></div></li>
+</ol></div></section>
+<section class="exam" id="exam"><div class="w"><h2>Marks and exam</h2><div class="two">
+<div><h3>Marks</h3><table><tr><td>Internal evaluation (CIE)</td><td>40</td></tr><tr><td>End semester exam (ESE)</td><td>60</td></tr><tr><td>Exam time</td><td>2 h 30 min</td></tr><tr><td>Credits</td><td>2</td></tr></table></div>
+<div><h3>Question paper, each module</h3><table><tr><td>Part A: answer both questions</td><td>2 × 3 marks</td></tr><tr><td>Part B: answer one of two questions</td><td>1 × 9 marks</td></tr><tr><td>Total for one module</td><td>15 marks</td></tr></table></div>
+</div></div></section>
+<section id="books"><div class="w"><h2>Books and videos</h2><div class="two">
+<div><h3>Text books</h3><ul class="list"><li>Innovation and Entrepreneurship for Engineers, Bhushan and Bhushan</li><li>Business Model Generation, Osterwalder and Pigneur</li><li>The Startup Owner's Manual, Blank and Dorf</li><li>Indian Patent Law, P. Narayanan</li></ul></div>
+<div><h3>NPTEL courses</h3><ul class="list"><li><a href="https://nptel.ac.in/courses/110106141">Entrepreneurship</a></li><li><a href="https://onlinecourses.nptel.ac.in/noc22_hs59">Intellectual Property</a></li><li><a href="https://onlinecourses.nptel.ac.in/noc25_mg13">Business Fundamentals for Entrepreneurs</a></li><li><a href="https://nptel.ac.in/courses/110107094">Innovation, Business Models and Entrepreneurship</a></li></ul></div>
+</div></div></section>
+</main>
+<footer><div class="w"><p>Jinesh K. J., Assistant Professor, Mechatronics Engineering</p><p>Jyothi Engineering College (Autonomous), Cheruthuruthy, Thrissur</p></div></footer>
+</body></html>
