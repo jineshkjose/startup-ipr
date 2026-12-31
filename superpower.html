@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is your superpower? | J1EST205</title>
+<meta name="description" content="A short questionnaire for students. S2 Mechatronics, Jyothi Engineering College.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e2a2b;--deep:#123c3a;--teal:#1f7a6d;--mist:#edf5f2;--line:#c5ddd5;--amber:#f2a31b;--soft:#4d5e62;--red:#b23c24}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:400 1.0625rem/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0;color:var(--deep);text-wrap:balance}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h2:focus{outline:none}
+header{background:var(--deep)}
+.w{max-width:640px;margin:auto;padding:0 1.1rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
+.top img{background:#fff;border-radius:8px;padding:5px 8px;height:46px;width:auto;display:block}
+.top a{color:#fff}
+main.w{padding-top:1.8rem;padding-bottom:3rem}#cc{white-space:nowrap}
+h1{font-size:clamp(2rem,8vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.35rem,5.4vw,1.75rem);font-weight:800}
+p{margin:.8rem 0;max-width:60ch}
+label{display:block;font-weight:600;margin:1.1rem 0 .35rem}
+input,textarea{width:100%;font:inherit;color:inherit;padding:.75rem .9rem;border:2px solid var(--line);border-radius:10px;background:#fff}
+input:focus,textarea:focus{border-color:var(--teal);outline:none}
+textarea{min-height:11rem;resize:vertical}
+button,.btn{font:600 1.0625rem/1.3 Figtree,system-ui,sans-serif;cursor:pointer;border:0;border-radius:10px;padding:.85rem 1.4rem;background:var(--amber);color:var(--deep);text-decoration:none;display:inline-block;text-align:center}
+button.alt{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--line)}
+button:hover,.btn:hover{filter:brightness(1.05)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.err{color:var(--red);font-weight:600;min-height:1.6em;margin:.6rem 0 0}
+.count{display:flex;justify-content:space-between;color:var(--soft);margin-bottom:.5rem}
+progress{display:block;width:100%;height:10px;border:0;border-radius:5px;overflow:hidden;background:var(--mist);appearance:none;margin-bottom:1.6rem}
+progress::-webkit-progress-bar{background:var(--mist)}progress::-webkit-progress-value{background:var(--teal);transition:width .25s}progress::-moz-progress-bar{background:var(--teal)}
+.opts{display:grid;gap:.7rem;margin-top:1.3rem}
+.opts button{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;align-items:center;text-align:left;font-weight:400;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);padding:.8rem .9rem}
+.opts b{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--mist);color:var(--deep)}
+.opts button[aria-pressed=true]{background:var(--mist);box-shadow:inset 0 0 0 3px var(--teal)}
+.opts button[aria-pressed=true] b{background:var(--teal);color:#fff}
+.score{margin:1.2rem 0;display:grid;gap:.9rem}
+.score div{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem}
+.score span:nth-child(2){font-weight:600}
+.bar{grid-column:1/-1;height:14px;border-radius:7px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--teal)}
+.box{background:var(--mist);border-radius:14px;padding:1.1rem 1.2rem;margin:1.3rem 0}
+.box p{margin:.35rem 0}
+.box p{overflow-wrap:anywhere}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere}
+.hint{color:var(--soft);display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0 0}
+.note{color:var(--soft)}
+button.link{background:none;padding:0;color:var(--teal);text-decoration:underline;font:inherit;border-radius:3px}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w top"><a href="index.html"><img src="logo.png" alt="Jyothi Engineering College"></a><a href="index.html">Course page</a></div></header>
+<main class="w">
+
+<section id="start">
+<h1>What is your superpower?</h1>
+<p>Answer 15 quick questions and write one short answer. It takes about 10 minutes. At the end, send your report to your teacher on WhatsApp.</p>
+<p><b>There are no right or wrong answers, and no marks.</b> Choose what you really do, not what sounds best.</p>
+<form id="f" novalidate>
+<label for="name">Your name</label><input id="name" autocomplete="name" maxlength="60">
+<label for="roll">Roll number</label><input id="roll" autocomplete="off" maxlength="20">
+<p class="err" id="e1" role="alert"></p>
+<button type="submit">Start</button>
+</form>
+<p class="note">This page does not save your answers online. Only you can send them to your teacher at the end.</p>
+</section>
+
+<section id="quiz" hidden>
+<div class="count"><span id="n"></span></div>
+<progress id="pg" max="16" value="0" aria-label="Questions completed"></progress>
+<h2 id="q" tabindex="-1"></h2>
+<div class="opts" id="opts"></div>
+<div class="row"><button class="alt" id="back" type="button">Back</button><button id="next" type="button">Next</button></div>
+</section>
+
+<section id="last" hidden>
+<div class="count"><span>Question 16 of 16</span><span>Last one</span></div>
+<progress max="16" value="15" aria-label="Questions completed"></progress>
+<h2 tabindex="-1">Write about one thing you made, repaired, organised, coded, designed or presented.</h2>
+<p><label for="long" style="margin:0;font-weight:400">What was it? What was your part? What was the result?</label></p>
+<textarea id="long" maxlength="400" placeholder="Example: I made a ... My part was ... The result was ..."></textarea>
+<p class="note" style="margin:.6rem 0 0">Write at least 3 sentences. End each one with a full stop. Malayalam words are also fine.</p>
+<div class="hint"><span id="sc"></span><span id="cc">0 / 400</span></div>
+<p class="err" id="e2" role="alert"></p>
+<p class="note">Check your answers before you submit. You cannot change them later.</p>
+<div class="row"><button class="alt" id="back2" type="button">Back</button><button id="submit" type="button">Submit</button></div>
+</section>
+
+<section id="done" hidden>
+<h2 tabindex="-1">Your report is ready</h2>
+<div class="box"><p><b id="dn"></b></p><p id="dr"></p><div class="score" id="s2"></div><p><b>Question 16</b></p><p class="ans" id="da"></p></div>
+<p><b>Your teacher will explain A, B, C and D in class.</b></p>
+<p>Now press the button. Your teacher's WhatsApp chat will open with your report. <b>Press send there.</b></p>
+<div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">Send to teacher on WhatsApp</a><button class="alt" id="down" type="button">Download PDF</button></div>
+<p class="err" id="cs" role="status" style="color:var(--teal)"></p>
+<p class="note">If WhatsApp does not open, <button class="link" id="copy" type="button">copy the report as text</button> and send it to your teacher.</p>
+<textarea id="raw" readonly hidden aria-label="Your report as text"></textarea>
+<p class="note">Another student on this phone? <button class="link" id="again" type="button">Start a new form</button></p>
+</section>
+
+<noscript><p>Please turn on JavaScript in your browser to use this page.</p></noscript>
+</main>
+<script>
+const Q=[{"q":"Your class is planning a tour. You will:","k":"BCAD","o":["Arrange the sound system and lights","Make a sheet or app to track the money","Make the plan and divide the work","Make the poster and invite everyone"]},
+{"q":"You get a free Saturday. You enjoy:","k":"DACB","o":["Drawing, editing videos or making reels","Organising a match or a meet-up","Coding, puzzles or strategy games","Repairing or building something"]},
+{"q":"In a group project, friends usually ask you to:","k":"CBDA","o":["Do the software or calculations","Make the model","Make slides and present","Lead the team"]},
+{"q":"You see a new robot. Your first question is:","k":"ADBC","o":["Who needs it, and what does it cost?","How does it look, and how do people use it?","Which motor and parts are inside?","How is it programmed?"]},
+{"q":"You want to learn next:","k":"BADC","o":["Electronics, 3D printing or machines","Managing a team or a business","Design, public speaking or video making","Python, Arduino code or AI tools"]},
+{"q":"You feel proud when:","k":"CDAB","o":["You solve a hard problem","People like your idea or design","The team works well together","The thing you built works"]},
+{"q":"At the college tech fest, you want to be:","k":"DBCA","o":["The anchor or poster designer","In the robot building team","In the coding contest","The event coordinator"]},
+{"q":"You open a small tea shop. Your favourite work is:","k":"ACBD","o":["Managing staff, stock and money","Making a simple online order system","Setting up the kitchen and machines","Making the name, logo and advertisement"]},
+{"q":"You get Rs 1,000 for a project. You will first:","k":"DCAB","o":["Sketch how it will look","Search and compare the best options","Make a budget","Buy parts and start building"]},
+{"q":"Two friends in your team are fighting. You will:","k":"BACD","o":["Keep building, so that the work does not stop","Talk to both and settle it","Find the exact reason for the problem","Make everyone laugh and relax"]},
+{"q":"Which school activity did you enjoy most?","k":"CDBA","o":["Maths or computer lab","Drawing, speech or stage programme","Working model or craft","Class leader or club work"]},
+{"q":"Your model fails one hour before the demo. You will:","k":"ABDC","o":["Stay calm and give each person a job","Take the tools and repair it","Prepare a way to explain the idea without the model","Check each step to find the error"]},
+{"q":"Your friends say you are:","k":"DABC","o":["Creative and friendly","Responsible","Good with your hands","A good thinker"]},
+{"q":"You want to solve the canteen queue problem. You will:","k":"CBAD","o":["Make an app for ordering","Build a token machine","Change the timing and the staff work","Ask students what they feel, and redesign the counter"]},
+{"q":"In ten years, you want to be:","k":"ACDB","o":["A manager or company owner","A software, AI or robotics programmer","A designer, trainer or marketing person","A product or machine builder"]}];
+const $=id=>document.getElementById(id),KEY='superpower-j1est205-v3';
+let st={name:'',roll:'',a:[],i:0,view:'start',long:'',date:'',ord:null};
+// Every student gets the questions and the options in a different order. Answers are stored by the original order.
+const mix=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.a)&&$(o.view))st={...st,...o}}catch(e){}
+const count=()=>{const c={A:0,B:0,C:0,D:0};st.a.forEach((x,i)=>c[Q[i].k[x]]++);return c};
+const letters=()=>st.a.map(x=>'ABCD'[x]);
+const line=()=>Object.entries(count()).map(e=>e[0]+e[1]).join(' ');
+function bars(el){const c=count();el.replaceChildren(...'ABCD'.split('').map(k=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span'),r=document.createElement('div'),f=document.createElement('i');a.textContent=k;b.textContent=c[k]+' / 15';r.className='bar';f.style.width=c[k]/15*100+'%';r.append(f);d.append(a,b,r);return d}))}
+const text=()=>['*Superpower report*','Name: '+st.name,'Roll: '+st.roll,'Score: '+line(),'Code: '+letters().join(''),'Q16: '+st.long].join('\n');
+// The report is drawn as a picture, so that Malayalam also prints correctly, and then placed in a one-page A4 PDF.
+async function makePdf(){
+ try{await Promise.race([Promise.all(['800 40px "Bricolage Grotesque"','400 28px Figtree','600 28px Figtree'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ const cv=document.createElement('canvas'),W=1240,H=1754,x=cv.getContext('2d');cv.width=W;cv.height=H;
+ const F=(w,z,h)=>x.font=w+' '+z+'px '+(h?'"Bricolage Grotesque",':'Figtree,')+'system-ui,sans-serif';
+ const T=(t,X,Y,c)=>{x.fillStyle=c||'#1e2a2b';x.fillText(t,X,Y)};
+ const wrap=(t,mw)=>{const out=[];for(const p of t.split('\n')){let l='';for(let w of p.split(' ')){while(x.measureText(w).width>mw){let n=w.length;while(n>1&&x.measureText(w.slice(0,n)).width>mw)n--;if(l){out.push(l);l=''}out.push(w.slice(0,n));w=w.slice(n)}const u=l?l+' '+w:w;if(x.measureText(u).width>mw){out.push(l);l=w}else l=u}out.push(l)}return out};
+ const fit=(t,mw)=>{if(x.measureText(t).width<=mw)return t;while(x.measureText(t+'...').width>mw)t=t.slice(0,-1);return t+'...'};
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#123c3a';x.fillRect(0,0,W,190);
+ const im=document.querySelector('.top img');if(im.complete&&im.naturalWidth){const h=84,w=h*im.naturalWidth/im.naturalHeight;x.fillStyle='#fff';x.fillRect(80,42,w+32,h+22);x.drawImage(im,96,53,w,h)}
+ x.textAlign='right';F(800,46,1);T('Superpower report',W-80,92,'#fff');F(400,26);T('J1EST205 Engineering Entrepreneurship and IPR',W-80,138,'#cfe6de');x.textAlign='left';
+ F(400,26);T('Name',80,260,'#4d5e62');T('Roll number',730,260,'#4d5e62');T('Date',980,260,'#4d5e62');
+ F(600,34);T(fit(st.name,610),80,306);T(fit(st.roll,230),730,306);T(st.date,980,306);
+ F(800,36,1);T('Result',80,400,'#123c3a');const c=count();
+ 'ABCD'.split('').forEach((k,i)=>{const y=450+i*72;F(600,34);T(k,80,y+30);x.fillStyle='#edf5f2';x.fillRect(140,y,860,40);x.fillStyle='#1f7a6d';x.fillRect(140,y,860*c[k]/15,40);T(c[k]+' / 15',1030,y+31)});
+ F(800,36,1);T('Question 16',80,820,'#123c3a');F(400,26);T('One thing I made, repaired, organised, coded, designed or presented',80,862,'#4d5e62');
+ F(400,30);let L=wrap(st.long,1080);if(L.length>13)L=wrap(st.long.replace(/\s+/g,' '),1080);let z=30;while(L.length*z*1.5>560&&z>20){z-=2;F(400,z);L=wrap(st.long.replace(/\s+/g,' '),1080)}
+ L.forEach((l,i)=>T(l,80,922+i*z*1.5));
+ F(400,22);T('S2 Mechatronics Engineering, Jyothi Engineering College',80,H-50,'#4d5e62');
+ const bin=atob(cv.toDataURL('image/jpeg',.88).split(',')[1]),jpg=Uint8Array.from(bin,q=>q.charCodeAt(0)),enc=new TextEncoder(),parts=[],off=[];let n=0;
+ const put=d=>{const u=typeof d==='string'?enc.encode(d):d;parts.push(u);n+=u.length};
+ const hex=t=>'<FEFF'+[...Array(t.length).keys()].map(i=>t.charCodeAt(i).toString(16).padStart(4,'0')).join('')+'>';
+ const obj=(i,d,b)=>{off[i]=n;put(i+' 0 obj\n'+d+'\n');if(b){put('stream\n');put(b);put('\nendstream\n')}put('endobj\n')};
+ const page=enc.encode('q 595.28 0 0 841.89 0 0 cm /I Do Q');
+ put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+ obj(4,'<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
+ obj(5,'<</Length '+page.length+'>>',page);obj(6,'<</Title'+hex('Superpower report')+'/Subject'+hex(JSON.stringify({name:st.name,roll:st.roll,date:st.date,score:c,answers:letters().join(''),q16:st.long}))+'>>');
+ const xr=n;put('xref\n0 7\n0000000000 65535 f \n'+[1,2,3,4,5,6].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 7/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+ const safe=t=>t.replace(/[^\p{L}\p{M}\p{N}]+/gu,'_').replace(/^_+|_+$/g,'')||'student';
+ return new File(parts,'Superpower_'+safe(st.roll)+'_'+safe(st.name)+'.pdf',{type:'application/pdf'})}
+let pdf=null;
+async function prep(){pdf=null;$('down').disabled=true;try{pdf=await makePdf();$('down').disabled=false}catch(e){$('down').hidden=true}}
+function ques(){const id=st.ord.q[st.i],q=Q[id];$('n').textContent='Question '+(st.i+1)+' of 16';$('pg').value=st.a.filter(x=>x!=null).length;$('q').textContent=q.q;
+ $('opts').replaceChildren(...st.ord.o[id].map((j,pos)=>{const t=q.o[j];const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',st.a[id]===j);const l=document.createElement('b');l.textContent='ABCD'[pos];const s=document.createElement('span');s.textContent=t;b.append(l,s);b.onclick=()=>{st.a[id]=j;save();[...$('opts').children].forEach((x,n)=>x.setAttribute('aria-pressed',n===pos));$('next').disabled=false;$('pg').value=st.a.filter(x=>x!=null).length};return b}));
+ $('back').hidden=st.i===0;$('next').disabled=st.a[id]==null;0}
+function show(v,focus=true){st.view=v;save();['start','quiz','last','done'].forEach(x=>$(x).hidden=x!==v);
+ if(v==='start'){$('name').value=st.name;$('roll').value=st.roll}
+ if(v==='quiz')ques();
+ if(v==='last'){$('long').value=st.long;cc()}
+ if(v==='done'){bars($('s2'));$('dn').textContent=st.name;$('dr').textContent='Roll number: '+st.roll;$('da').textContent=st.long;$('cs').textContent='';$('raw').hidden=true;$('wa').href='https://wa.me/919400086378?text='+encodeURIComponent(text());prep()}
+ scrollTo(0,0);if(focus){const h=$(v).querySelector('h2[tabindex]');if(h)h.focus({preventScroll:true})}}
+const sent=t=>t.split(/[.!?\u0964\n]+/).filter(x=>x.trim().split(/\s+/).length>=2).length;
+const cc=()=>{const k=sent($('long').value);$('sc').textContent='Sentences: '+k+(k<3?' of 3':'');$('cc').textContent=$('long').value.length+' / 400'};
+$('f').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim(),r=$('roll').value.trim();if(!n||!r){$('e1').textContent='Please type your '+(!n?'name':'roll number')+'.';$(!n?'name':'roll').focus();return}$('e1').textContent='';st.name=n;st.roll=r;if(!st.ord)st.ord={q:mix(15),o:Q.map(()=>mix(4))};show('quiz')};
+$('back').onclick=()=>{if(st.i>0){st.i--;show('quiz')}};
+$('next').onclick=()=>{if(st.a[st.ord.q[st.i]]==null)return;if(st.i<14){st.i++;show('quiz')}else show('last')};
+$('long').oninput=()=>{st.long=$('long').value;cc();save()};
+$('submit').onclick=()=>{const t=$('long').value.trim();if(sent(t)<3){$('e2').textContent='Please write at least 3 sentences. End each one with a full stop.';$('long').focus();return}$('e2').textContent='';st.long=t;st.date=new Date().toLocaleDateString('en-GB');show('done')};
+$('back2').onclick=()=>show('quiz');
+$('down').onclick=()=>{if(!pdf)return;const u=URL.createObjectURL(pdf),a=document.createElement('a');a.href=u;a.download=pdf.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('cs').textContent='The PDF is saved on your phone.'};
+$('again').onclick=()=>{if(!confirm('This clears the report on this phone. Did you send it to your teacher?'))return;st={name:'',roll:'',a:[],i:0,view:'start',long:'',date:'',ord:null};show('start')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('cs').textContent='Copied. Now paste it in your teacher\u2019s chat.'}catch(e){$('raw').hidden=false;$('raw').value=text();$('raw').select();$('cs').textContent='Copy the text in the box below.'}};
+show(st.view,false);
+</script>
+</body>
+</html>
